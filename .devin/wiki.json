@@ -1,0 +1,48 @@
+{
+  "repo_notes": [
+    {
+      "content": "cds-evidence is a sanitized public exhibit from Centennial Defense Systems: it documents one night (2026-08-17) when a multi-agent engineering toolchain caught its own failure modes in machine-written records. It contains no application code — it is a documentation bundle pinned by SHA-256 checksums. Core invariants the exhibit demonstrates: receipts are append-only and superseded (never edited); verdicts are machine-decided fields, not self-assessment; and the design law that enforcement keyed to artifact EXISTENCE survives merges/rebases/reverts while enforcement keyed to a mutable field inside a tracked file can be silently disarmed by version control.",
+      "author": "Devin"
+    },
+    {
+      "content": "The repo has exactly eight tracked files. EVIDENCE-BUNDLE.md is the main document: a plain-language glossary, the before/after account, the five canary drills, and eight 'catches' each quoting its receipt's verdict fields verbatim, plus a stated Honest Limits section. COCKPIT-SNAPSHOT.md is the one-screen canonical reducer state and the five-consumer AGREE proof. SHA256SUMS pins the three exhibit files and scripts/regenerate.sh rebuilds it (it does NOT regenerate cockpit numbers — those are a point-in-time snapshot). docs/design-rule.md states the existence-over-fields rule. .github/workflows/ci.yml verifies the checksums. The docs should prioritize the bundle's internal cross-references and the design rule; there is essentially nothing else to de-emphasize.",
+      "author": "Devin"
+    },
+    {
+      "content": "Vocabulary is defined in EVIDENCE-BUNDLE.md section 0 and reused everywhere: receipt, verdict (PASS/FAIL/BLOCKED/NEEDS_OPERATOR), canary (deliberate fault-injection drill), ledger, digest, reducer, cockpit, dead-letter inbox, quarantine sidecar, worktree, lease, ZDR. The three-layer hash chain — per-task state digests, definition digests, and bundle checksums — is the structural skeleton of the exhibit. EVIDENCE-BUNDLE.md and docs/design-rule.md are the first-class sources; README.md's 'What a stranger should verify first' is the authoritative reading order.",
+      "author": "Devin"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "Summarize what the exhibit is (a sanitized, checksum-pinned evidence bundle from a governance-toolchain audit night), the sanitization disclosure (what was removed vs preserved), and the three-layer hash-chain property — per-task digests, definition digests, bundle checksums — drawn from README.md.",
+      "parent": null
+    },
+    {
+      "title": "Getting Started and Verifying the Bundle",
+      "purpose": "Document the clone-and-verify flow from README.md: `shasum -a 256 -c SHA256SUMS` / `sha256sum -c`, what each layer proves and does not prove (SHA256SUMS only proves the three exhibit files unmodified; cockpit counts cannot be re-derived), and the 'What a stranger should verify first' checklist including cross-referencing quoted verdict strings and commit IDs.",
+      "parent": "Overview"
+    },
+    {
+      "title": "The Evidence Bundle: Catches and Canaries",
+      "purpose": "Walk EVIDENCE-BUNDLE.md structure: the plain-language glossary table, the before/after narrative (trust score, capture path to reducer), the five canary fault-injection drills table, and the eight catches — for each catch, name the receipt it cites and the verdict fields quoted (e.g. FAIL empty_diff_hollow_pass, AUTHORITY_PROVENANCE_AMBIGUOUS -> AUTHORITY_PROVENANCE_DIRECT, AGREE, disagreements: []). Include the Honest Limits section and the recorded self-corrections.",
+      "parent": "Overview"
+    },
+    {
+      "title": "The Cockpit Snapshot and the Five-Consumer Proof",
+      "purpose": "Explain COCKPIT-SNAPSHOT.md: how to read each line of the rendered one-screen state (NEEDS YOU, READY/BLOCKED, COMPLETED TODAY, system state digest, test suite line) and the companion proof that five independent status consumers against one frozen snapshot returned identical counts and an identical definition digest (verdict AGREE, consumer_count: 5).",
+      "parent": "Overview"
+    },
+    {
+      "title": "The Existence-Over-Fields Design Rule",
+      "purpose": "Document docs/design-rule.md: why gates that check artifact existence (quarantine sidecar files, patch files, review records) survive git merges/rebases/reverts while gates reading a mutable field inside a merged file can be silently reverted — anchored to the Catch 7 quarantine-sidecar incident in EVIDENCE-BUNDLE.md.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Checksums, Regeneration, and CI",
+      "purpose": "Cover SHA256SUMS (what it pins and its blast radius), scripts/regenerate.sh (which files it re-hashes, the explicit non-goal of regenerating cockpit numbers), and .github/workflows/ci.yml's verification role.",
+      "parent": null
+    }
+  ]
+}
