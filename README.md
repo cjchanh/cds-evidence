@@ -38,7 +38,7 @@ The design rule this night demonstrated lives in [`docs/design-rule.md`](docs/de
 
 1. **Integrity of the bundle itself:** `shasum -a 256 -c SHA256SUMS` (or `sha256sum -c SHA256SUMS` on Linux). All three files must verify.
 2. **Internal consistency (no tools needed):** the verdict strings quoted in `EVIDENCE-BUNDLE.md` (`FAIL empty_diff_hollow_pass`, `AUTHORITY_PROVENANCE_AMBIGUOUS -> AUTHORITY_PROVENANCE_DIRECT`, `AGREE`, `disagreements: []`) should appear identically when cross-referenced — including the deliberate *self-corrections* (§4 of the bundle lists real limits; Catch 6 records two of the author's own claims being false until a fix landed). A bundle with no recorded limits should be trusted less, not more.
-3. **Against the records directory (when published):** the source is an append-only records directory (`~/.governance/receipts/system-audit/c-wave-20260817/`, ~20 files, plus the session closeout). Records are never edited — corrections arrive as *new* records that supersede old ones by name (see the containment → resolution pair in Catch 8). Verify any quoted verdict against the named record file.
+3. **Against the records directory (when published):** the source is an append-only records directory (`<records-dir>/`, ~20 files, plus the session closeout). Records are never edited — corrections arrive as *new* records that supersede old ones by name (see the containment → resolution pair in Catch 8). Verify any quoted verdict against the named record file.
 4. **Against git history (when published):** commit IDs cited in the bundle (`ecc8960e`, `b9fa3ff7`, `9f18aba8`) live in the source repository's history and can be resolved there.
 
 ## How the hash chain works
@@ -46,7 +46,7 @@ The design rule this night demonstrated lives in [`docs/design-rule.md`](docs/de
 Three layers, each answering a different question:
 
 1. **Per-task state digests — "is this the same task truth?"** The reducer computes a SHA-256 digest over a task's full canonical record (status, attempts, evidence links, timestamps). Query the same task ID from two independent entry points and the digests must be byte-identical — proven for all five canaries (`all_digests_match: true`). A digest match is proof the two surfaces read one underlying state, not two copies drifting apart.
-2. **Definition digests — "is everyone counting the same way?"** Each status-counting consumer hashes the counting *definition* it uses. In the same-snapshot proof, five consumers returned one identical definition digest — the same guarantee at the system level, and the record's verdict field is `AGREE` with an empty disagreement list.
+2. **Definition digests — "is everyone counting the same way?"** Each status-counting consumer hashes the counting *definition* it uses. In the same-snapshot proof, five consumers returned one identical definition digest — the same consistency check at the system level, and the record's verdict field is `AGREE` with an empty disagreement list.
 3. **Bundle checksums — "is this document what was published?"** `SHA256SUMS` fixes the exact bytes of the three exhibit files. This is the outermost link: it protects the *evidence about the evidence*. Rebuild it with `./scripts/regenerate.sh`.
 
 Chain property: a change anywhere inside a layer changes its digest; a changed record or task record is detectable without trusting any narrator.
